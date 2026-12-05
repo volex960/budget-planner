@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط ميزانية الشهر — اعرف فلوسك رايحة فين</title>
+<meta name="description" content="اكتب دخلك ومصاريفك الثابتة والمتغيرة، وشوف الباقي معاك وكام في المية بتروح لكل حاجة. البيانات بتتحفظ على جهازك.">
+<style>
+:root{--ink:#141821;--ink2:#3d4655;--muted:#78818f;--line:#e4e8ef;--bg:#f7f9f8;--card:#fff;--accent:#0f766e;--accent2:#115e59;--bad:#b91c1c;--good:#15803d;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1000px;margin:auto;padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-style:normal}
+main{max-width:1000px;margin:auto;padding:1.2rem 1rem 3rem}
+h1{font-size:1.35rem;margin:.2rem 0 .3rem}
+p.sub{color:var(--muted);margin:0 0 1rem;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+label.f span{display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem;color:var(--ink2)}
+input,select{width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.btn{border:1.5px solid transparent;background:var(--accent);color:#fff;border-radius:999px;padding:.55rem 1.05rem;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:.4rem .85rem;font-size:.85rem}
+.rows{margin-top:.8rem}
+.row{display:grid;grid-template-columns:1fr 120px 36px;gap:.5rem;align-items:center;margin-bottom:.5rem}
+.row button{border:1px solid var(--line);background:#fff;border-radius:10px;height:38px;cursor:pointer;color:var(--muted)}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.9rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem}
+.stat b{display:block;font-size:1.2rem}
+.stat span{font-size:.78rem;color:var(--muted)}
+.bars{margin-top:.6rem}
+.bar{margin-bottom:.55rem}
+.bar .lab{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.2rem}
+.bar .track{background:#eef2f1;border-radius:999px;height:9px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.bar.over .fill{background:var(--bad)}
+.msg{border-radius:12px;padding:.7rem .9rem;font-size:.9rem;margin-top:.8rem}
+.msg.good{background:#eaf7ee;border:1px solid #b7e2c4;color:#14532d}
+.msg.bad{background:#fdecec;border:1px solid #f5c2c2;color:#7f1d1d}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}.totals{grid-template-columns:1fr}.row{grid-template-columns:1fr 90px 34px}}
+@media print{header.top,.btn,.row button,.hint{display:none!important}body{background:#fff}}
+.ad-slot{display:none}.ad-slot.on{display:block;width:100%;max-width:420px;overflow:hidden;margin:14px auto;min-height:60px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><i>م</i> <span data-cms="title">مخطط ميزانية الشهر</span></div>
+  <div style="display:flex;gap:.5rem">
+    <button class="btn ghost sm" id="print" type="button">طباعة</button>
+    <button class="btn ghost sm" id="reset" type="button">مسح</button>
+  </div>
+</div></header>
+<div class="ad-slot" data-slot="top"></div>
+<main>
+  <h1 data-cms="title">فلوسك رايحة فين؟</h1>
+  <p class="sub" data-cms="subtitle">اكتب دخلك ومصاريفك، وشوف الباقي وكام في المية بتروح لكل بند. كل حاجة بتتحفظ على جهازك.</p>
+
+  <div class="card">
+    <div class="grid2">
+      <label class="f"><span>الدخل الشهري</span><input id="income" type="number" min="0" step="100" value="15000" inputmode="decimal"></label>
+      <label class="f"><span>هدف التوفير % من الدخل</span><input id="saveGoal" type="number" min="0" max="80" step="5" value="20" inputmode="decimal"></label>
+    </div>
+    <div class="totals">
+      <div class="stat"><b id="sIncome">—</b><span>الدخل</span></div>
+      <div class="stat"><b id="sSpent">—</b><span>إجمالي المصاريف</span></div>
+      <div class="stat"><b id="sLeft">—</b><span>الباقي</span></div>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2 style="font-size:1rem;margin:0 0 .2rem">المصاريف</h2>
+      <p class="hint" style="margin-top:0">اكتب البند والمبلغ. زوّد بنود على قد ما تحتاج.</p>
+      <div class="rows" id="rows"></div>
+      <button class="btn ghost sm" id="add" type="button">+ ضيف بند</button>
+    </div>
+    <div class="card">
+      <h2 style="font-size:1rem;margin:0 0 .2rem">توزيع الفلوس</h2>
+      <p class="hint" style="margin-top:0">نسبة كل بند من الدخل.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <p class="hint" data-cms="note">الحساب في المتصفح بس، مفيش بيانات بتتبعت لأي مكان، ولو مسحت بيانات المتصفح هتتمسح.</p>
+<div class="ad-slot" data-slot="bottom"></div>
+</main>
+
+<script>
+(function () {
+  var KEY = 'budget-planner-ar-v1';
+  var items = [
+    {name: 'إيجار', amount: 4000},
+    {name: 'أكل وشرب', amount: 3500},
+    {name: 'مواصلات', amount: 900},
+    {name: 'فواتير (كهربا/نت/موبايل)', amount: 800},
+    {name: 'مدارس أو ديون', amount: 1500}
+  ];
+  var incomeEl = document.getElementById('income');
+  var goalEl = document.getElementById('saveGoal');
+  var rowsEl = document.getElementById('rows');
+  var barsEl = document.getElementById('bars');
+  var msgEl = document.getElementById('msg');
+
+  function money(n) { return Math.round(n).toLocaleString('en-US'); }
+
+  function drawRows() {
+    rowsEl.innerHTML = items.map(function (it, i) {
+      return '<div class="row">' +
+        '<input type="text" data-i="' + i + '" data-k="name" value="' + String(it.name).replace(/"/g, '&quot;') + '" placeholder="البند">' +
+        '<input type="number" min="0" step="50" data-i="' + i + '" data-k="amount" value="' + (it.amount || '') + '" placeholder="المبلغ" inputmode="decimal">' +
+        '<button type="button" data-del="' + i + '" title="شيل">×</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function calc() {
+    var income = Math.max(0, parseFloat(incomeEl.value) || 0);
+    var goal = Math.max(0, parseFloat(goalEl.value) || 0);
+    var spent = items.reduce(function (a, it) { return a + (parseFloat(it.amount) || 0); }, 0);
+    var left = income - spent;
+    var target = income * goal / 100;
+    return {income: income, goal: goal, spent: spent, left: left, target: target};
+  }
+
+  function draw() {
+    var r = calc();
+    document.getElementById('sIncome').textContent = money(r.income) + ' ج';
+    document.getElementById('sSpent').textContent = money(r.spent) + ' ج';
+    document.getElementById('sLeft').textContent = money(r.left) + ' ج';
+
+    var msg = '';
+    if (r.income <= 0) {
+      msg = '<div class="msg bad">اكتب الدخل الأول عشان الحساب يبان.</div>';
+    } else if (r.left < 0) {
+      msg = '<div class="msg bad">مصاريفك أكبر من دخلك بـ ' + money(Math.abs(r.left)) + ' ج. شيل بند أو قلل مبلغ.</div>';
+    } else if (r.left < r.target) {
+      msg = '<div class="msg bad">الباقي ' + money(r.left) + ' ج، وهدف التوفير ' + money(r.target) + ' ج. محتاج تقلل مصاريف بـ ' + money(r.target - r.left) + ' ج.</div>';
+    } else {
+      msg = '<div class="msg good">تمام: الباقي ' + money(r.left) + ' ج، وده يغطي هدف التوفير (' + money(r.target) + ' ج) وزيادة ' + money(r.left - r.target) + ' ج.</div>';
+    }
+    msgEl.innerHTML = msg;
+
+    var maxPct = 0;
+    var rows = items.map(function (it) {
+      var amt = parseFloat(it.amount) || 0;
+      var pct = r.income > 0 ? (amt / r.income) * 100 : 0;
+      if (pct > maxPct) maxPct = pct;
+      return {name: it.name || 'بند', amt: amt, pct: pct};
+    });
+    barsEl.innerHTML = rows.length ? rows.map(function (row) {
+      var width = Math.min(100, row.pct);
+      return '<div class="bar' + (row.pct > 100 ? ' over' : '') + '">' +
+        '<div class="lab"><span>' + row.name + '</span><span>' + money(row.amt) + ' ج · ' + row.pct.toFixed(1) + '%</span></div>' +
+        '<div class="track"><div class="fill" style="width:' + width + '%"></div></div></div>';
+    }).join('') : '<p class="hint">ضيف بنود عشان تشوف التوزيع.</p>';
+
+    save();
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({income: incomeEl.value, goal: goalEl.value, items: items}));
+    } catch (e) {}
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.income !== undefined) incomeEl.value = d.income;
+      if (d.goal !== undefined) goalEl.value = d.goal;
+      if (Array.isArray(d.items) && d.items.length) items = d.items;
+    } catch (e) {}
+  }
+
+  rowsEl.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t.dataset || t.dataset.i === undefined) return;
+    var i = parseInt(t.dataset.i, 10);
+    if (!items[i]) return;
+    if (t.dataset.k === 'name') items[i].name = t.value;
+    if (t.dataset.k === 'amount') items[i].amount = parseFloat(t.value) || 0;
+    draw();
+  });
+
+  rowsEl.addEventListener('click', function (e) {
+    var i = e.target.dataset ? e.target.dataset.del : undefined;
+    if (i === undefined) return;
+    items.splice(parseInt(i, 10), 1);
+    drawRows();
+    draw();
+  });
+
+  document.getElementById('add').addEventListener('click', function () {
+    items.push({name: 'بند جديد', amount: 0});
+    drawRows();
+    draw();
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!confirm('تمسح كل البيانات؟')) return;
+    items = [{name: 'إيجار', amount: 0}];
+    incomeEl.value = '';
+    goalEl.value = 20;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    drawRows();
+    draw();
+  });
+
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+
+  [incomeEl, goalEl].forEach(function (el) { el.addEventListener('input', draw); });
+
+  load();
+  drawRows();
+  draw();
+})();
+</script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
